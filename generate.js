@@ -213,6 +213,7 @@ for (const lead of leads) {
     .replaceAll('{{ADDRESS}}', lead.address)
     .replaceAll('{{RATING}}', lead.rating.toFixed(1))
     .replaceAll('{{REVIEWS}}', lead.reviews)
+    .replaceAll('{{REVIEW_WORD}}', lead.reviews === 1 ? 'review' : 'reviews')
     .replaceAll('{{ICON}}', theme.icon)
     .replaceAll('{{PRIMARY}}', theme.primary)
     .replaceAll('{{PRIMARY_DARK}}', theme.primaryDark)
