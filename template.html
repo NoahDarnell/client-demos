@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{BUSINESS_NAME}} — {{CATEGORY}}</title>
+<meta name="description" content="{{BUSINESS_NAME}} — {{CATEGORY}} serving {{ADDRESS}}." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSET_PATH}}/style.css" />
+<style>
+  :root{
+    --primary: {{PRIMARY}};
+    --primary-dark: {{PRIMARY_DARK}};
+    --accent: {{ACCENT}};
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="nav-brand"><span class="dot">●</span> {{BUSINESS_NAME}}</a>
+  {{NAV_CTA}}
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="hero-icon">{{ICON}}</span>
+    <span class="hero-icon two">{{ICON}}</span>
+    <div class="hero-badge"><span class="stars">★★★★★</span> {{RATING}} · {{REVIEWS}} Google reviews</div>
+    <h1>{{HEADLINE}}</h1>
+    <p class="hero-sub">{{SUBHEAD}}</p>
+    <div class="hero-actions">
+      {{HERO_CTAS}}
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="section-inner">
+      <p class="eyebrow reveal">What we offer</p>
+      <h2 class="section-title reveal">Straightforward service, done right.</h2>
+      <div class="services-grid">
+        {{SERVICES_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="section-inner about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">About {{BUSINESS_NAME}}</p>
+        <h2>{{ABOUT_HEADLINE}}</h2>
+        <p>{{ABOUT_TEXT}}</p>
+        <div class="stat-row">
+          <div class="stat"><b>{{RATING}}★</b><span>Average rating</span></div>
+          <div class="stat"><b>{{REVIEWS}}</b><span>Google reviews</span></div>
+          {{ESTABLISHED_STAT}}
+        </div>
+      </div>
+      <div class="about-card reveal">
+        <p class="quote">"{{QUOTE}}"</p>
+        <p class="quote-by">— based on {{REVIEWS}} verified Google reviews</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="section-inner">
+      <h2 class="reveal">{{CTA_HEADLINE}}</h2>
+      <p class="reveal">{{CTA_SUB}}</p>
+      <div class="hero-actions reveal">
+        {{CTA_BAND_CTAS}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">{{BUSINESS_NAME}}</span>
+  <span>{{ADDRESS}}</span>
+  <span class="footer-note">© <span id="year"></span> · Demo site, built as a sample — not yet the business's official site.</span>
+</footer>
+
+<script src="{{ASSET_PATH}}/main.js"></script>
+</body>
+</html>
