@@ -3,7 +3,12 @@ const path = require('path');
 
 const ROOT = __dirname;
 const leads = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'leads.json'), 'utf8'));
-const template = fs.readFileSync(path.join(ROOT, 'template.html'), 'utf8');
+const TEMPLATES = {
+  a: fs.readFileSync(path.join(ROOT, 'template.html'), 'utf8'),
+  b: fs.readFileSync(path.join(ROOT, 'template-b.html'), 'utf8'),
+  c: fs.readFileSync(path.join(ROOT, 'template-c.html'), 'utf8'),
+};
+const LAYOUTS = ['a', 'b', 'c'];
 
 const THEMES = {
   'Handyman': {
@@ -152,6 +157,63 @@ const THEMES = {
   },
 };
 
+// ---- Color helpers: give every business a unique-but-related shade of its category color ----
+function hexToHsl(hex) {
+  let r = parseInt(hex.slice(1, 3), 16) / 255;
+  let g = parseInt(hex.slice(3, 5), 16) / 255;
+  let b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h, s, l = (max + min) / 2;
+  if (max === min) { h = s = 0; }
+  else {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h /= 6;
+  }
+  return [h * 360, s * 100, l * 100];
+}
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r, g, b;
+  if (h < 60) [r, g, b] = [c, x, 0];
+  else if (h < 120) [r, g, b] = [x, c, 0];
+  else if (h < 180) [r, g, b] = [0, c, x];
+  else if (h < 240) [r, g, b] = [0, x, c];
+  else if (h < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+  const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+function hashSeed(str) {
+  let h = 0;
+  for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h;
+}
+function shiftHex(hex, hueShift, lightShift, satShift) {
+  const [h, s, l] = hexToHsl(hex);
+  return hslToHex(h + hueShift, s + (satShift || 0), l + lightShift);
+}
+function colorVariant(theme, seed) {
+  const hueShift = (seed % 41) - 20; // -20..+20 degrees
+  const lightShift = ((Math.floor(seed / 41) % 9) - 4) * 1.8; // -7.2..+7.2 lightness
+  const satShift = ((Math.floor(seed / 369) % 7) - 3) * 6; // -18..+18 saturation
+  return {
+    primary: shiftHex(theme.primary, hueShift, lightShift, satShift),
+    primaryDark: shiftHex(theme.primaryDark, hueShift, lightShift * 0.6, satShift * 0.6),
+    accent: shiftHex(theme.accent, hueShift, 0, satShift * 0.4),
+  };
+}
+
 function slugify(name) {
   return name
     .toLowerCase()
@@ -181,9 +243,25 @@ function navCta(phone) {
   return `<a href="sms:${digits}" class="nav-cta">Text Us</a>`;
 }
 
-function renderServices(services) {
+function renderServicesGrid(services) {
   return services.map(s => `
         <div class="service-card reveal">
+          <div class="service-icon">${s.icon}</div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>`).join('\n');
+}
+function renderServicesList(services) {
+  return services.map(s => `
+        <div class="service-row reveal">
+          <div class="service-row-icon">${s.icon}</div>
+          <div class="service-row-text"><h3>${s.title}</h3><p>${s.desc}</p></div>
+        </div>`).join('\n');
+}
+function renderServicesIndexed(services) {
+  return services.map((s, i) => `
+        <div class="service-card service-card-indexed reveal">
+          <span class="service-index">0${i + 1}</span>
           <div class="service-icon">${s.icon}</div>
           <h3>${s.title}</h3>
           <p>${s.desc}</p>
@@ -192,6 +270,7 @@ function renderServices(services) {
 
 const outDir = ROOT;
 const indexLinks = [];
+const categoryCounters = {};
 
 for (const lead of leads) {
   const theme = THEMES[lead.category];
@@ -203,8 +282,22 @@ for (const lead of leads) {
   const siteDir = path.join(outDir, slug);
   fs.mkdirSync(siteDir, { recursive: true });
 
+  const seed = hashSeed(slug);
+  const colors = colorVariant(theme, seed);
+
+  const idx = categoryCounters[lead.category] || 0;
+  categoryCounters[lead.category] = idx + 1;
+  const layout = LAYOUTS[idx % LAYOUTS.length];
+  const template = TEMPLATES[layout];
+
   const establishedStat = lead.established
     ? `<div class="stat"><b>${lead.established}</b><span>Serving since</span></div>`
+    : '';
+  const heroEstablishedRow = lead.established
+    ? `<div class="hero-stat-row"><span>📅</span>Since ${lead.established}</div>`
+    : '';
+  const trustPillEstablished = lead.established
+    ? `<span class="pill">Since ${lead.established}</span>`
     : '';
 
   let html = template
@@ -215,17 +308,21 @@ for (const lead of leads) {
     .replaceAll('{{REVIEWS}}', lead.reviews)
     .replaceAll('{{REVIEW_WORD}}', lead.reviews === 1 ? 'review' : 'reviews')
     .replaceAll('{{ICON}}', theme.icon)
-    .replaceAll('{{PRIMARY}}', theme.primary)
-    .replaceAll('{{PRIMARY_DARK}}', theme.primaryDark)
-    .replaceAll('{{ACCENT}}', theme.accent)
+    .replaceAll('{{PRIMARY}}', colors.primary)
+    .replaceAll('{{PRIMARY_DARK}}', colors.primaryDark)
+    .replaceAll('{{ACCENT}}', colors.accent)
     .replaceAll('{{ASSET_PATH}}', '../assets')
     .replaceAll('{{HEADLINE}}', theme.headline(lead.name))
     .replaceAll('{{SUBHEAD}}', theme.subhead(lead.name))
     .replaceAll('{{ABOUT_HEADLINE}}', `Local, trusted, and built on reputation.`)
     .replaceAll('{{ABOUT_TEXT}}', theme.about(lead.name))
     .replaceAll('{{QUOTE}}', theme.quote)
-    .replaceAll('{{SERVICES_HTML}}', renderServices(theme.services))
+    .replaceAll('{{SERVICES_HTML}}', renderServicesGrid(theme.services))
+    .replaceAll('{{SERVICES_LIST_HTML}}', renderServicesList(theme.services))
+    .replaceAll('{{SERVICES_INDEXED_HTML}}', renderServicesIndexed(theme.services))
     .replaceAll('{{ESTABLISHED_STAT}}', establishedStat)
+    .replaceAll('{{HERO_ESTABLISHED_ROW}}', heroEstablishedRow)
+    .replaceAll('{{TRUST_PILL_ESTABLISHED}}', trustPillEstablished)
     .replaceAll('{{CTA_HEADLINE}}', `Ready to get started?`)
     .replaceAll('{{CTA_SUB}}', `Reach out today — most messages get a reply the same day.`)
     .replaceAll('{{NAV_CTA}}', navCta(lead.phone))
@@ -233,13 +330,13 @@ for (const lead of leads) {
     .replaceAll('{{CTA_BAND_CTAS}}', ctaButtons({ phone: lead.phone, variant: 'cta-band' }));
 
   fs.writeFileSync(path.join(siteDir, 'index.html'), html);
-  indexLinks.push({ slug, name: lead.name, category: lead.category });
-  console.log(`Generated: ${slug}`);
+  indexLinks.push({ slug, name: lead.name, category: lead.category, layout });
+  console.log(`Generated: ${slug} (layout ${layout}, color hue-shift applied)`);
 }
 
 // Simple internal index page listing all generated demos (for our own reference, not for clients)
 const listItems = indexLinks
-  .map(l => `<li><a href="./${l.slug}/">${l.name}</a> <span style="color:#888">— ${l.category}</span></li>`)
+  .map(l => `<li><a href="./${l.slug}/">${l.name}</a> <span style="color:#888">— ${l.category} · layout ${l.layout}</span></li>`)
   .join('\n');
 const indexHtml = `<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>Client Demo Sites — Index</title>

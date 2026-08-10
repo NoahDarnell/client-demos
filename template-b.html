@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{BUSINESS_NAME}} — {{CATEGORY}}</title>
+<meta name="description" content="{{BUSINESS_NAME}} — {{CATEGORY}} serving {{ADDRESS}}." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSET_PATH}}/style.css" />
+<style>
+  :root{
+    --primary: {{PRIMARY}};
+    --primary-dark: {{PRIMARY_DARK}};
+    --accent: {{ACCENT}};
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="nav-brand"><span class="dot">●</span> {{BUSINESS_NAME}}</a>
+  {{NAV_CTA}}
+</header>
+
+<main id="top">
+  <section class="hero hero-split">
+    <div class="hero-split-left reveal">
+      <div class="hero-badge"><span class="stars">★★★★★</span> {{RATING}} · {{REVIEWS}} Google {{REVIEW_WORD}}</div>
+      <h1>{{HEADLINE}}</h1>
+      <p class="hero-sub">{{SUBHEAD}}</p>
+      <div class="hero-actions">
+        {{HERO_CTAS}}
+      </div>
+    </div>
+    <div class="hero-split-right reveal">
+      <div class="hero-stat-card">
+        <div class="hero-stat-big">{{RATING}}★</div>
+        <div class="hero-stat-label">{{REVIEWS}} Google {{REVIEW_WORD}}</div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat-row"><span>📍</span>{{ADDRESS}}</div>
+        {{HERO_ESTABLISHED_ROW}}
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="section-inner">
+      <p class="eyebrow reveal">What we offer</p>
+      <h2 class="section-title reveal">Straightforward service, done right.</h2>
+      <div class="services-list">
+        {{SERVICES_LIST_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <section class="about about-quote-first">
+    <div class="section-inner">
+      <p class="eyebrow reveal">About {{BUSINESS_NAME}}</p>
+      <p class="quote-big reveal">"{{QUOTE}}"</p>
+      <p class="quote-by-center reveal">— based on {{REVIEWS}} verified Google {{REVIEW_WORD}}</p>
+      <div class="stat-strip reveal">
+        <div class="stat"><b>{{RATING}}★</b><span>Average rating</span></div>
+        <div class="stat"><b>{{REVIEWS}}</b><span>Google {{REVIEW_WORD}}</span></div>
+        {{ESTABLISHED_STAT}}
+      </div>
+      <p class="about-text-center reveal">{{ABOUT_TEXT}}</p>
+    </div>
+  </section>
+
+  <section class="cta-band cta-band-alt">
+    <div class="section-inner">
+      <h2 class="reveal">{{CTA_HEADLINE}}</h2>
+      <p class="reveal">{{CTA_SUB}}</p>
+      <div class="hero-actions reveal">
+        {{CTA_BAND_CTAS}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">{{BUSINESS_NAME}}</span>
+  <span>{{ADDRESS}}</span>
+  <span class="footer-note">© <span id="year"></span> · Demo site, built as a sample — not yet the business's official site.</span>
+</footer>
+
+<script src="{{ASSET_PATH}}/main.js"></script>
+</body>
+</html>
