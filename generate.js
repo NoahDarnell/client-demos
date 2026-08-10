@@ -1,5 +1,12 @@
 const fs = require('fs');
 const path = require('path');
+const ICONS = require('./assets/icons.js');
+
+function svgIcon(key, cls) {
+  const inner = ICONS[key];
+  if (!inner) throw new Error(`Unknown icon key: ${key}`);
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="${cls || ''}">${inner}</svg>`;
+}
 
 const ROOT = __dirname;
 const leads = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'leads.json'), 'utf8'));
@@ -12,147 +19,147 @@ const LAYOUTS = ['a', 'b', 'c'];
 
 const THEMES = {
   'Handyman': {
-    primary: '#3f6b52', primaryDark: '#1f3a2b', accent: '#e0a83f', icon: '🔧',
+    primary: '#3f6b52', primaryDark: '#1f3a2b', accent: '#e0a83f', icon: 'wrench',
     headline: (n) => `Home repairs done right, the first time.`,
     subhead: () => `Reliable, local, and no job too small — from a quick fix to a full punch list.`,
     about: () => `Straightforward, honest work with no upsells or surprise fees — just a skilled hand who shows up when they say they will.`,
     quote: 'Showed up on time, fixed it right, and didn\'t try to sell me anything I didn\'t need.',
     services: [
-      { icon: '🔨', title: 'General Repairs', desc: 'Drywall, doors, fixtures, and everything on the list you\'ve been putting off.' },
-      { icon: '💡', title: 'Electrical & Drywall', desc: 'Small electrical fixes and patchwork handled safely and cleanly.' },
-      { icon: '⏱️', title: 'Fast Response', desc: 'Quick scheduling and same-week availability for most jobs.' },
+      { icon: 'wrench', title: 'General Repairs', desc: 'Drywall, doors, fixtures, and everything on the list you\'ve been putting off.' },
+      { icon: 'bolt', title: 'Electrical & Drywall', desc: 'Small electrical fixes and patchwork handled safely and cleanly.' },
+      { icon: 'clock', title: 'Fast Response', desc: 'Quick scheduling and same-week availability for most jobs.' },
     ],
   },
   'House Cleaning': {
-    primary: '#2f7d7d', primaryDark: '#163f3f', accent: '#e8b84b', icon: '🧹',
+    primary: '#2f7d7d', primaryDark: '#163f3f', accent: '#e8b84b', icon: 'sparkles',
     headline: () => `A cleaner home, without lifting a finger.`,
     subhead: () => `Thorough, dependable cleaning — recurring or one-time, tailored to your space.`,
     about: () => `A small, trusted team that treats your home like their own — consistent quality, every visit.`,
     quote: 'Same two people every time, and the house has never looked better.',
     services: [
-      { icon: '✨', title: 'Deep Cleaning', desc: 'A top-to-bottom clean for move-ins, spring cleaning, or a fresh start.' },
-      { icon: '🔁', title: 'Recurring Service', desc: 'Weekly, biweekly, or monthly visits that keep things consistently spotless.' },
-      { icon: '📦', title: 'Move-In / Move-Out', desc: 'A detailed clean timed around your move, ready for the next chapter.' },
+      { icon: 'sparkles', title: 'Deep Cleaning', desc: 'A top-to-bottom clean for move-ins, spring cleaning, or a fresh start.' },
+      { icon: 'repeat', title: 'Recurring Service', desc: 'Weekly, biweekly, or monthly visits that keep things consistently spotless.' },
+      { icon: 'box', title: 'Move-In / Move-Out', desc: 'A detailed clean timed around your move, ready for the next chapter.' },
     ],
   },
   'Pressure Washing': {
-    primary: '#2c6b8f', primaryDark: '#163a4d', accent: '#e8b84b', icon: '💦',
+    primary: '#2c6b8f', primaryDark: '#163a4d', accent: '#e8b84b', icon: 'droplet',
     headline: () => `Curb appeal, restored in an afternoon.`,
     subhead: () => `Driveways, siding, and patios — blasted clean and looking new again.`,
     about: () => `Professional-grade equipment and an eye for detail, so every surface gets an even, streak-free clean.`,
     quote: 'The driveway looks brand new — wish we\'d called sooner.',
     services: [
-      { icon: '🚗', title: 'Driveways & Patios', desc: 'Lift years of grime, oil stains, and buildup off concrete and pavers.' },
-      { icon: '🏠', title: 'House Exteriors', desc: 'Soft-wash siding and stucco cleaning that\'s safe for your home.' },
-      { icon: '🪵', title: 'Decks & Fences', desc: 'Restore wood and vinyl surfaces to like-new condition.' },
+      { icon: 'droplet', title: 'Driveways & Patios', desc: 'Lift years of grime, oil stains, and buildup off concrete and pavers.' },
+      { icon: 'home', title: 'House Exteriors', desc: 'Soft-wash siding and stucco cleaning that\'s safe for your home.' },
+      { icon: 'layers', title: 'Decks & Fences', desc: 'Restore wood and vinyl surfaces to like-new condition.' },
     ],
   },
   'Auto Detailing': {
-    primary: '#1f2937', primaryDark: '#0f141c', accent: '#d64545', icon: '🚗',
+    primary: '#1f2937', primaryDark: '#0f141c', accent: '#d64545', icon: 'car',
     headline: () => `Showroom shine, at your driveway.`,
     subhead: () => `Full interior and exterior detailing that comes to you — book in minutes.`,
     about: () => `Meticulous, mobile detailing so your car looks (and smells) brand new without the drop-off hassle.`,
     quote: 'Came to my house and the car looked better than the day I bought it.',
     services: [
-      { icon: '🧽', title: 'Interior Detailing', desc: 'Deep clean upholstery, carpets, and every hard-to-reach corner.' },
-      { icon: '✨', title: 'Exterior Wash & Wax', desc: 'Hand wash, clay bar, and wax for a deep, lasting shine.' },
-      { icon: '📍', title: 'Mobile Service', desc: 'We come to your home or office — no drop-off required.' },
+      { icon: 'brush', title: 'Interior Detailing', desc: 'Deep clean upholstery, carpets, and every hard-to-reach corner.' },
+      { icon: 'sparkles', title: 'Exterior Wash & Wax', desc: 'Hand wash, clay bar, and wax for a deep, lasting shine.' },
+      { icon: 'mappin', title: 'Mobile Service', desc: 'We come to your home or office — no drop-off required.' },
     ],
   },
   'Tree Service': {
-    primary: '#2d5a3d', primaryDark: '#153020', accent: '#e0a83f', icon: '🌳',
+    primary: '#2d5a3d', primaryDark: '#153020', accent: '#e0a83f', icon: 'tree',
     headline: () => `Tree care that keeps your property safe.`,
     subhead: () => `Trimming, removal, and emergency work handled safely by an experienced local crew.`,
     about: () => `Fully equipped for jobs big and small, with a focus on safety, cleanup, and doing it right the first time.`,
     quote: 'Fast, careful, and left the yard cleaner than they found it.',
     services: [
-      { icon: '✂️', title: 'Tree Trimming', desc: 'Shape and thin trees for health, safety, and curb appeal.' },
-      { icon: '🪓', title: 'Tree Removal', desc: 'Safe, full removal of dead, damaged, or unwanted trees.' },
-      { icon: '⚡', title: 'Emergency Service', desc: 'Storm damage or fallen limbs handled quickly when it matters most.' },
+      { icon: 'scissors', title: 'Tree Trimming', desc: 'Shape and thin trees for health, safety, and curb appeal.' },
+      { icon: 'axe', title: 'Tree Removal', desc: 'Safe, full removal of dead, damaged, or unwanted trees.' },
+      { icon: 'bolt', title: 'Emergency Service', desc: 'Storm damage or fallen limbs handled quickly when it matters most.' },
     ],
   },
   'Garage Door Repair': {
-    primary: '#3b4a5a', primaryDark: '#1c242e', accent: '#e0a83f', icon: '🚪',
+    primary: '#3b4a5a', primaryDark: '#1c242e', accent: '#e0a83f', icon: 'door',
     headline: () => `Garage door troubles, fixed fast.`,
     subhead: () => `Repairs, tune-ups, and installations from a technician who actually picks up the phone.`,
     about: () => `Prompt, honest service on springs, openers, and full door replacements — most repairs done same-day.`,
     quote: 'Diagnosed it over the phone, fixed it within the hour.',
     services: [
-      { icon: '🛠️', title: 'Repairs', desc: 'Springs, cables, openers, and everything in between.' },
-      { icon: '🚪', title: 'Installation', desc: 'New door and opener installs, sized and fit for your home.' },
-      { icon: '⚡', title: 'Emergency Service', desc: 'Stuck door? Broken spring? Fast response when you\'re locked out.' },
+      { icon: 'wrench', title: 'Repairs', desc: 'Springs, cables, openers, and everything in between.' },
+      { icon: 'door', title: 'Installation', desc: 'New door and opener installs, sized and fit for your home.' },
+      { icon: 'bolt', title: 'Emergency Service', desc: 'Stuck door? Broken spring? Fast response when you\'re locked out.' },
     ],
   },
   'Yoga / Pilates Studio': {
-    primary: '#8a7ba8', primaryDark: '#443a58', accent: '#e8b84b', icon: '🧘',
+    primary: '#8a7ba8', primaryDark: '#443a58', accent: '#e8b84b', icon: 'yoga',
     headline: () => `Find your practice, find your people.`,
     subhead: () => `A welcoming studio for every level — come as you are, leave stronger and calmer.`,
     about: () => `Small class sizes and individual attention, in a space built for focus, breath, and community.`,
     quote: 'The kind of studio where they actually remember your name.',
     services: [
-      { icon: '🧘‍♀️', title: 'Group Classes', desc: 'Small, welcoming group sessions throughout the week.' },
-      { icon: '🤍', title: 'Private Sessions', desc: '1-on-1 instruction tailored to your goals and pace.' },
-      { icon: '🌱', title: 'All Levels Welcome', desc: 'Beginner-friendly, with room to grow into a deeper practice.' },
+      { icon: 'users', title: 'Group Classes', desc: 'Small, welcoming group sessions throughout the week.' },
+      { icon: 'user', title: 'Private Sessions', desc: '1-on-1 instruction tailored to your goals and pace.' },
+      { icon: 'leaf', title: 'All Levels Welcome', desc: 'Beginner-friendly, with room to grow into a deeper practice.' },
     ],
   },
   'Tutoring': {
-    primary: '#26466e', primaryDark: '#13233a', accent: '#e0a83f', icon: '📚',
+    primary: '#26466e', primaryDark: '#13233a', accent: '#e0a83f', icon: 'bookopen',
     headline: () => `Personalized tutoring that builds real confidence.`,
     subhead: () => `1-on-1 support across subjects, tailored to how your student actually learns.`,
     about: () => `Patient, individualized instruction focused on closing gaps and building lasting understanding — not just test prep.`,
     quote: 'My kid actually looks forward to their sessions now.',
     services: [
-      { icon: '📖', title: '1-on-1 Tutoring', desc: 'Individualized sessions built around your student\'s needs.' },
-      { icon: '🧮', title: 'All Subjects', desc: 'Math, science, reading, writing, and test prep support.' },
-      { icon: '🗓️', title: 'Flexible Scheduling', desc: 'After-school and weekend sessions that fit your family\'s routine.' },
+      { icon: 'user', title: '1-on-1 Tutoring', desc: 'Individualized sessions built around your student\'s needs.' },
+      { icon: 'grid', title: 'All Subjects', desc: 'Math, science, reading, writing, and test prep support.' },
+      { icon: 'calendar', title: 'Flexible Scheduling', desc: 'After-school and weekend sessions that fit your family\'s routine.' },
     ],
   },
   'Tailor / Alterations': {
-    primary: '#6b2d4a', primaryDark: '#361626', accent: '#e8b84b', icon: '🧵',
+    primary: '#6b2d4a', primaryDark: '#361626', accent: '#e8b84b', icon: 'scissors',
     headline: () => `The perfect fit, every time.`,
     subhead: () => `Expert alterations for wedding gowns, suits, and everyday wear — precise, careful, on time.`,
     about: () => `Decades of hands-on tailoring experience, treating every garment — especially the ones that matter most — with real care.`,
     quote: 'The dress fit perfectly on the first try-on. Incredible attention to detail.',
     services: [
-      { icon: '👰', title: 'Wedding Alterations', desc: 'Precise, careful fitting for the most important dress you\'ll wear.' },
-      { icon: '📏', title: 'Custom Fitting', desc: 'Tailoring for suits, dresses, and everyday clothing.' },
-      { icon: '⏳', title: 'Fast Turnaround', desc: 'Rush options available for last-minute events.' },
+      { icon: 'heart', title: 'Wedding Alterations', desc: 'Precise, careful fitting for the most important dress you\'ll wear.' },
+      { icon: 'ruler', title: 'Custom Fitting', desc: 'Tailoring for suits, dresses, and everyday clothing.' },
+      { icon: 'clock', title: 'Fast Turnaround', desc: 'Rush options available for last-minute events.' },
     ],
   },
   'Catering': {
-    primary: '#7a2e2e', primaryDark: '#3d1717', accent: '#e0a83f', icon: '🍽️',
+    primary: '#7a2e2e', primaryDark: '#3d1717', accent: '#e0a83f', icon: 'utensils',
     headline: () => `Great food, handled from start to finish.`,
     subhead: () => `Full-service catering for events of any size, with menus built around your taste.`,
     about: () => `From intimate dinners to full events, every dish is made fresh with care and served without the stress on you.`,
     quote: 'Guests were still talking about the food a week later.',
     services: [
-      { icon: '🎉', title: 'Private Events', desc: 'Catering for parties, showers, and celebrations of any size.' },
-      { icon: '🍴', title: 'Full-Service Catering', desc: 'Setup, service, and cleanup — you just enjoy the party.' },
-      { icon: '📋', title: 'Custom Menus', desc: 'Menus built around your taste, dietary needs, and budget.' },
+      { icon: 'users', title: 'Private Events', desc: 'Catering for parties, showers, and celebrations of any size.' },
+      { icon: 'utensils', title: 'Full-Service Catering', desc: 'Setup, service, and cleanup — you just enjoy the party.' },
+      { icon: 'clipboard', title: 'Custom Menus', desc: 'Menus built around your taste, dietary needs, and budget.' },
     ],
   },
   'Catering / Event Services': {
-    primary: '#7a4a2e', primaryDark: '#3d2517', accent: '#e0a83f', icon: '🎪',
+    primary: '#7a4a2e', primaryDark: '#3d2517', accent: '#e0a83f', icon: 'tent',
     headline: () => `Making your event unforgettable.`,
     subhead: () => `Full-service event add-ons and catering that take the pressure off planning.`,
     about: () => `A dependable partner for the details that make an event memorable, from food to entertainment extras.`,
     quote: 'Handled everything — we just showed up and had fun.',
     services: [
-      { icon: '🎉', title: 'Private Events', desc: 'Support for parties, showers, and celebrations of any size.' },
-      { icon: '📸', title: 'Event Add-Ons', desc: 'Extras like photo booths and specialty setups to elevate the day.' },
-      { icon: '📋', title: 'Custom Packages', desc: 'Packages built around your event\'s size, style, and budget.' },
+      { icon: 'users', title: 'Private Events', desc: 'Support for parties, showers, and celebrations of any size.' },
+      { icon: 'camera', title: 'Event Add-Ons', desc: 'Extras like photo booths and specialty setups to elevate the day.' },
+      { icon: 'clipboard', title: 'Custom Packages', desc: 'Packages built around your event\'s size, style, and budget.' },
     ],
   },
   'Personal Training / Gym': {
-    primary: '#a13d2c', primaryDark: '#4d1d14', accent: '#e0a83f', icon: '💪',
+    primary: '#a13d2c', primaryDark: '#4d1d14', accent: '#e0a83f', icon: 'dumbbell',
     headline: () => `Real results, with a coach in your corner.`,
     subhead: () => `1-on-1 personal training built around your goals — not a cookie-cutter program.`,
     about: () => `Individualized coaching and genuine accountability, in a space focused on steady, sustainable progress.`,
     quote: 'Finally a program that actually adjusted to what I needed.',
     services: [
-      { icon: '🏋️', title: '1-on-1 Training', desc: 'Sessions designed around your goals, schedule, and fitness level.' },
-      { icon: '📈', title: 'Custom Programs', desc: 'Personalized plans that adapt as you get stronger.' },
-      { icon: '🤝', title: 'All Fitness Levels', desc: 'Beginner-friendly coaching with room to push further.' },
+      { icon: 'dumbbell', title: '1-on-1 Training', desc: 'Sessions designed around your goals, schedule, and fitness level.' },
+      { icon: 'trendingup', title: 'Custom Programs', desc: 'Personalized plans that adapt as you get stronger.' },
+      { icon: 'users', title: 'All Fitness Levels', desc: 'Beginner-friendly coaching with room to push further.' },
     ],
   },
 };
@@ -246,7 +253,7 @@ function navCta(phone) {
 function renderServicesGrid(services) {
   return services.map(s => `
         <div class="service-card reveal">
-          <div class="service-icon">${s.icon}</div>
+          <div class="service-icon">${svgIcon(s.icon, 'icon-svg')}</div>
           <h3>${s.title}</h3>
           <p>${s.desc}</p>
         </div>`).join('\n');
@@ -254,7 +261,7 @@ function renderServicesGrid(services) {
 function renderServicesList(services) {
   return services.map(s => `
         <div class="service-row reveal">
-          <div class="service-row-icon">${s.icon}</div>
+          <div class="service-row-icon">${svgIcon(s.icon, 'icon-svg')}</div>
           <div class="service-row-text"><h3>${s.title}</h3><p>${s.desc}</p></div>
         </div>`).join('\n');
 }
@@ -262,7 +269,7 @@ function renderServicesIndexed(services) {
   return services.map((s, i) => `
         <div class="service-card service-card-indexed reveal">
           <span class="service-index">0${i + 1}</span>
-          <div class="service-icon">${s.icon}</div>
+          <div class="service-icon">${svgIcon(s.icon, 'icon-svg')}</div>
           <h3>${s.title}</h3>
           <p>${s.desc}</p>
         </div>`).join('\n');
@@ -294,7 +301,7 @@ for (const lead of leads) {
     ? `<div class="stat"><b>${lead.established}</b><span>Serving since</span></div>`
     : '';
   const heroEstablishedRow = lead.established
-    ? `<div class="hero-stat-row"><span>📅</span>Since ${lead.established}</div>`
+    ? `<div class="hero-stat-row">${svgIcon('calendar', 'icon-svg icon-inline')}Since ${lead.established}</div>`
     : '';
   const trustPillEstablished = lead.established
     ? `<span class="pill">Since ${lead.established}</span>`
@@ -307,7 +314,8 @@ for (const lead of leads) {
     .replaceAll('{{RATING}}', lead.rating.toFixed(1))
     .replaceAll('{{REVIEWS}}', lead.reviews)
     .replaceAll('{{REVIEW_WORD}}', lead.reviews === 1 ? 'review' : 'reviews')
-    .replaceAll('{{ICON}}', theme.icon)
+    .replaceAll('{{ICON}}', svgIcon(theme.icon, 'icon-svg'))
+    .replaceAll('{{ICON_MAPPIN}}', svgIcon('mappin', 'icon-svg icon-inline'))
     .replaceAll('{{PRIMARY}}', colors.primary)
     .replaceAll('{{PRIMARY_DARK}}', colors.primaryDark)
     .replaceAll('{{ACCENT}}', colors.accent)

@@ -105,13 +105,19 @@ img{max-width:100%;display:block;}
 
 .hero-icon{
   position:absolute;
-  font-size:7rem;
   opacity:.09;
+  color:var(--primary);
   pointer-events:none;
   right:6%;top:18%;
   transform:rotate(-8deg);
 }
-.hero-icon.two{left:6%;top:60%;font-size:5rem;transform:rotate(10deg);}
+.hero-icon svg{width:7rem;height:7rem;}
+.hero-icon.two{left:6%;top:60%;transform:rotate(10deg);}
+.hero-icon.two svg{width:5rem;height:5rem;}
+
+/* Icon system (replaces emoji) */
+.icon-svg{display:block;stroke:currentColor;}
+.icon-inline{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;margin-right:8px;}
 
 /* Section shared */
 section{padding:100px 6vw;}
@@ -132,7 +138,8 @@ section{padding:100px 6vw;}
   transition:transform .4s var(--ease), box-shadow .4s var(--ease);
 }
 .service-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(0,0,0,0.2);}
-.service-icon{font-size:1.8rem;margin-bottom:18px;}
+.service-icon{margin-bottom:18px;color:var(--primary);}
+.service-icon svg{width:1.9rem;height:1.9rem;stroke-width:1.5;}
 .service-card h3{font-size:1.1rem;margin-bottom:10px;}
 .service-card p{color:var(--muted);font-size:.92rem;}
 
@@ -209,7 +216,8 @@ section{padding:100px 6vw;}
   padding:26px 8px;border-top:1px solid var(--line);
 }
 .service-row:last-child{border-bottom:1px solid var(--line);}
-.service-row-icon{font-size:1.6rem;flex-shrink:0;width:44px;}
+.service-row-icon{flex-shrink:0;width:44px;color:var(--primary);}
+.service-row-icon svg{width:1.7rem;height:1.7rem;stroke-width:1.5;}
 .service-row-text h3{font-size:1.1rem;margin-bottom:6px;}
 .service-row-text p{color:var(--muted);font-size:.94rem;max-width:520px;}
 
